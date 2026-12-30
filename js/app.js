@@ -145,6 +145,11 @@
       juntarSementes();
       S.extra.forEach(function (it) { if (!byId[it.id]) { itens.push(it); byId[it.id] = it; } });
       Object.keys(S.fix).forEach(function (id) { if (byId[id]) { byId[id].src = S.fix[id]; byId[id].pendente = false; } });
+      /* Se este aparelho está à frente da nuvem, manda agora em vez de esperar
+         uma edição nova. É o que recupera o trabalho feito enquanto a
+         sincronização estava desligada. */
+      if (!tokenAtual()) { setTimeout(function () { marcarSync("desligado"); }, 400); }
+      else if (tl > tr) { setTimeout(function () { enviarRemoto(estadoAtual()); }, 1500); }
     });
   }
 
@@ -168,22 +173,32 @@
   }
 
   var _tSync = null;
+  /* Relê o token a cada envio. Antes, CFG era uma foto tirada no load:
+     colar o token numa aba já aberta não passava a valer, e o app
+     ficava salvando só no aparelho sem avisar ninguém. */
+  function tokenAtual() {
+    try { var c = JSON.parse(localStorage.getItem("gr_cfg") || "{}"); if (c.gh) CFG.gh = c.gh; } catch (e) {}
+    return CFG.gh || "";
+  }
+
   function save() {
     S.quando = Date.now();
     var e = estadoAtual();
     dbSet("estado", e).catch(function () { toast("Não consegui salvar neste aparelho."); });
-    if (!CFG.gh) return;
+    if (!tokenAtual()) { marcarSync("desligado"); return; }
     clearTimeout(_tSync);
     _tSync = setTimeout(function () { enviarRemoto(e); }, 1800);
   }
 
   // nome próprio: já existe um b64() mais abaixo, pra data URL de imagem, que sobrescrevia este
   function paraBase64(txt) { return btoa(unescape(encodeURIComponent(txt))); }
-  var _enviando = false, _pendente = null;
+  var _enviando = false, _pendente = null, _desde = 0;
   function enviarRemoto(e) {
-    if (!CFG.gh) return;
+    if (!tokenAtual()) { marcarSync("desligado"); return; }
+    // se um envio travou no meio (rede caiu), não deixa a sincronização morta até recarregar
+    if (_enviando && Date.now() - _desde > 25000) { _enviando = false; }
     if (_enviando) { _pendente = e; return; }   // não perde a mudança que chegou no meio do envio
-    _enviando = true; marcarSync("salvando");
+    _enviando = true; _desde = Date.now(); marcarSync("salvando");
     tentarEnviar(e, 0);
   }
   // O GET do GitHub às vezes devolve um sha em cache logo depois de uma gravação,
@@ -221,7 +236,7 @@
   function marcarSync(e) {
     var n = document.getElementById("sync"); if (!n) return;
     n.className = "sync " + e;
-    n.textContent = e === "salvando" ? "salvando…" : e === "ok" ? "salvo no GitHub" : e === "erro" ? "não salvou" : "";
+    n.textContent = e === "salvando" ? "salvando…" : e === "ok" ? "salvo no GitHub" : e === "erro" ? "não salvou" : e === "desligado" ? "⚠ sincronização desligada neste aparelho" : "";
     if (e === "ok") setTimeout(function () { if (n.className === "sync ok") n.textContent = ""; }, 2600);
   }
   function saveCfg() { try { localStorage.setItem("gr_cfg", JSON.stringify(CFG)); } catch (e) {} }
