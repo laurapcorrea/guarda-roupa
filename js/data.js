@@ -221,6 +221,18 @@ window.CATALOGO = [
 ["new_calca_trico_bege", "Calça tricô marrom taupe", "bottom", "calça", "OIP", 2, "calça de tricô canelado marrom taupe mocha, wide leg, cintura alta elástica, malha canelada vertical, comprimento longo"],
 ["new_cachecol_xadrez", "Cachecol xadrez marrom", "acessorio", "lenço", "OI", 2, "cachecol manta oversized de lã xadrez, quadros grandes em bege cru, camel, marrom escuro e preto, franjas nas pontas"],
 ["new_cachecol_branco", "Cachecol branco", "acessorio", "lenço", "OI", 2, "cachecol de tricô branco off-white liso, canelado macio, retangular longo, franjas curtas nas pontas"],
+["new_short_alfaiataria_creme", "Short de alfaiataria off-white", "bottom", "short", "VOP", 2, "short de alfaiataria off-white cru, cintura alta com pregas, passantes e cinto fino branco de fivela dourada, barra reta, tecido fosco"],
+["new_short_alfaiataria_preto", "Short de alfaiataria preto (novo)", "bottom", "short", "VOP", 2, "short de alfaiataria preto, cintura alta com pregas, passantes e cinto fino marrom de fivela dourada, barra reta, tecido fosco preto de verdade nao cinza"],
+["new_vestido_listrado", "Vestido longo listrado", "vestido", "vestido", "VP", 2, "vestido longo de alca fina com decote drapeado, listras diagonais finas em preto e off-white, tecido leve e fluido, comprimento ate o chao"],
+["new_sandalia_dourada_salto", "Sandália dourada salto baixo", "calcado", "sandália", "VOP", 2, "sandalia dourada de bico fino, salto bloco baixo, tiras finas cravejadas de pedrarias e tira no tornozelo com fivela, couro dourado acetinado"],
+["new_vestido_cetim_bege", "Vestido midi de cetim bege", "vestido", "vestido", "VOP", 2, "vestido midi de cetim bege champagne, alca fina, decote drapeado degage, caimento fluido com brilho suave de cetim"],
+["new_blusa_cetim_vinho_gola", "Blusa de cetim vinho gola degagê", "top", "alça", "VOP", 2, "blusa frente unica de cetim bordo vinho, gola alta drapeada degage, sem mangas, costas abertas, brilho suave de cetim"],
+["new_calca_branca_ampla", "Calça pantalona branca ampla", "bottom", "calça", "VOP", 2, "calca pantalona branca muito ampla, cintura alta, pernas largas e fluidas, bolsos laterais, viscose fosca"],
+["new_blusa_marrom_echarpe", "Blusa marrom degagê com echarpe", "top", "alça", "VOP", 2, "blusa marrom chocolate sem mangas, decote drapeado profundo, echarpe longa presa na gola caindo pelas costas, tecido leve"],
+["new_blusa_capa_um_ombro", "Blusa capa branca · um ombro", "top", "alça", "VOP", 2, "blusa capa cropped branca, tecido leve e fluido, barra em pontas assimetricas. e uma peca so, usada de 4 formas diferentes. esta forma: caida em um ombro so, assimetrica"],
+["new_blusa_capa_decote_v", "Blusa capa branca · decote V", "top", "manga curta", "VOP", 2, "blusa capa cropped branca, tecido leve e fluido, barra em pontas assimetricas. e uma peca so, usada de 4 formas diferentes. esta forma: decote em V com manga curta ampla tipo capa"],
+["new_blusa_capa_tomara_que_caia", "Blusa capa branca · tomara que caia", "top", "alça", "VP", 2, "blusa capa cropped branca, tecido leve e fluido, barra em pontas assimetricas. e uma peca so, usada de 4 formas diferentes. esta forma: tomara que caia, busto reto e abas caindo dos lados"],
+["new_blusa_capa_ombro_a_ombro", "Blusa capa branca · ombro a ombro", "top", "manga curta", "VOP", 2, "blusa capa cropped branca, tecido leve e fluido, barra em pontas assimetricas. e uma peca so, usada de 4 formas diferentes. esta forma: ombro a ombro, gola reta atravessada e abas caindo dos dois lados"],
 ];
 
 // looks já gerados no avatar: chave = ids das peças em ordem alfabética
