@@ -253,5 +253,6 @@ button{background:none; border:0; cursor:pointer; padding:0}
   color:rgba(255,255,255,.45); margin-left:10px; white-space:nowrap}
 .sync.ok{color:#9fdcc4}
 .sync.erro{color:#ff9a8a}
+.sync.desligado{color:#f0b35b; text-transform:none}
 .field .dica{display:block; margin-top:6px; font-size:11.5px; line-height:1.45;
   color:rgba(255,255,255,.42); font-weight:500; letter-spacing:0; text-transform:none}
